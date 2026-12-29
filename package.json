@@ -84,7 +84,7 @@
     "./lib/umd.js"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "files": [
     "lib",

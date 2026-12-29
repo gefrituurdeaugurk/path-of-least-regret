@@ -13,6 +13,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0
 
 ### Changed
 
+- Requires Node 22 or later. Node 18 and 20 are past end of life and no longer tested.
 - **Smoothing keeps to the floor.** A corner is cut only as far as the floor and `clearance`
   allow. With `smooth` but no `clearance`, corners around scenery now stay sharp, where they
   used to be rounded through it.
@@ -24,7 +25,6 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0
 - Moving a corner for `clearance` could swing the path through another wall. Such moves are
   now eased back until the path fits.
 - A point with a `NaN` coordinate is no longer reported as walkable.
-- `npm test` runs on Node 18 and 20 again.
 
 ## [0.3.0] - 2026-08-06
 

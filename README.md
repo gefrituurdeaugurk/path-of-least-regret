@@ -630,23 +630,16 @@ npm run test:dist # build, then verify the published export map
 
 `dist/` is generated and not committed; `prepublishOnly` rebuilds and re-verifies it.
 
-PR preview publishes
---------------------
+Releases
+--------
 
-This repository includes a GitHub Actions workflow at `.github/workflows/npm-pr-preview.yml`
-that publishes:
+The workflow in `.github/workflows/npm-pr-preview.yml` handles publishing:
 
-- a preview package for each non-draft PR from this repository (fork PRs are skipped)
-- a stable package when a `v*` tag is pushed and matches `package.json` version
-
-- Dist-tag format: `pr-<PR_NUMBER>`
-- Version format: `<base-version>-pr.<PR_NUMBER>.<GITHUB_RUN_ID>`
-
-Install the latest preview from PR `123` with:
-
-```bash
-npm install path-of-least-regret@pr-123
-```
+- Each non-draft PR gets a dry-run publish, which shows what the package would contain and
+  uploads nothing.
+- Pushing a `v*` tag that matches the `package.json` version stages the release on npm. It
+  goes public once a maintainer approves it under **Staged Packages** on npmjs.com.
+- The same tag publishes straight to GitHub Packages, without the approval step.
 
 License
 -------
