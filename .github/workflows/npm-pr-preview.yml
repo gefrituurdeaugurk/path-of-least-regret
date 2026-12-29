@@ -18,13 +18,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish-preview:
-    # Trusted publishing is tied to this repository/workflow identity,
-    # so fork PRs cannot publish.
-    if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      !github.event.pull_request.draft
+  package-preview:
+    # A dry run: it shows what a release would contain and uploads nothing.
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@v5
@@ -36,16 +35,14 @@ jobs:
 
       - run: npm ci
 
+      # A dry run still fails on a version that is already published.
       - name: Set unique preview version
         run: |
-          PR_NUMBER="${{ github.event.pull_request.number }}"
-          RUN_ID="${{ github.run_id }}"
           BASE_VERSION=$(node -p "require('./package.json').version")
-          PREVIEW_VERSION="${BASE_VERSION}-pr.${PR_NUMBER}.${RUN_ID}"
-          npm version --no-git-tag-version "$PREVIEW_VERSION"
+          npm version --no-git-tag-version "${BASE_VERSION}-pr.${{ github.event.pull_request.number }}.${{ github.run_id }}"
 
-      - name: Publish preview to npm
-        run: npm publish --provenance --access public --tag "pr-${{ github.event.pull_request.number }}"
+      - name: Dry-run publish
+        run: npm publish --dry-run --access public --tag "pr-${{ github.event.pull_request.number }}"
 
   publish-release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -70,8 +67,12 @@ jobs:
             exit 1
           fi
 
-      - name: Publish stable release to npm
-        run: npm publish --provenance --access public
+      - name: Install an npm with staged publishing
+        run: npm install -g "npm@^11.15.0"
+
+      # Goes public once a maintainer approves it, with 2FA, under Staged Packages on npmjs.com.
+      - name: Stage release on npm
+        run: npm stage publish --provenance --access public
 
   publish-github-package:
     if: >-
