@@ -37,7 +37,7 @@ async function main() {
         bundle: true,
         format: 'cjs',
         platform: 'node',
-        target: 'node18',
+        target: 'node22',
         sourcemap: true,
         banner: { js: '// Generated CommonJS bundle for path-of-least-regret' }
       })
