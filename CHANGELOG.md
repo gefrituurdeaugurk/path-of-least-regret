@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres (lightly) to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Requires Node 22 or later. Node 18 and 20 are past end of life and no longer tested.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
