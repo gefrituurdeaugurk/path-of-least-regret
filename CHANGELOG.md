@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres (lightly) to [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+- `isSegmentWalkable(mesh, a, b)`: whether a character can walk straight between two points.
+- `shortestTriPath` in `path-of-least-regret/navmesh`, the search `findPath` now uses.
+
+### Changed
+
+- **Smoothing keeps to the floor.** A corner is cut only as far as the floor and `clearance`
+  allow. With `smooth` but no `clearance`, corners around scenery now stay sharp, where they
+  used to be rounded through it.
+
+### Fixed
+
+- **`findPath` returns the shortest path.** The search measured between triangle centroids and
+  could go the long way round an obstacle. It now compares real path lengths (Polyanya).
+- Moving a corner for `clearance` could swing the path through another wall. Such moves are
+  now eased back until the path fits.
+- A point with a `NaN` coordinate is no longer reported as walkable.
+- `npm test` runs on Node 18 and 20 again.
+
 ## [0.3.0] - 2026-08-06
 
 ### Added

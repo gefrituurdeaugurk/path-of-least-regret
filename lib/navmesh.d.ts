@@ -24,6 +24,22 @@ export function aStarTriangle(
     }
 ): number[] | null;
 
+/**
+ * The triangles holding the shortest path from `start` to `goal`, or `null` if unreachable.
+ * Triangles must be counter-clockwise.
+ */
+export function shortestTriPath(
+    startId: number | null,
+    goalId: number | null,
+    start: Point,
+    goal: Point,
+    adj: Adjacency,
+    opts?: {
+        /** Refuse to cross a shared edge shorter than this. Default `0`. */
+        minPortalWidth?: number;
+    }
+): number[] | null;
+
 /** Portals crossed along a triangle path. Pass `adj` to reuse precomputed shared edges. */
 export function portalsFromTriPath(
     triPath: number[],

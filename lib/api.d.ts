@@ -201,6 +201,9 @@ export function updatePolygon(
  */
 export function isWalkable(mesh: Mesh, p: Point): boolean;
 
+/** True when the straight line from `a` to `b` is walkable all the way. Touching a wall is allowed. */
+export function isSegmentWalkable(mesh: Mesh, a: Point, b: Point): boolean;
+
 /**
  * Moves `p` onto walkable floor if it is not there already, `inset` clear of the nearest
  * wall. A point inside a hole lands beside that hole, not across the room.
@@ -284,6 +287,7 @@ declare const api: {
     pathfind: typeof pathfind;
     updatePolygon: typeof updatePolygon;
     isWalkable: typeof isWalkable;
+    isSegmentWalkable: typeof isSegmentWalkable;
     clampToWalkable: typeof clampToWalkable;
     ErrorCodes: typeof ErrorCodes;
     ValidationErrorCodes: typeof ValidationErrorCodes;

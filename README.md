@@ -1,8 +1,8 @@
 Path Of Least Regret — NavMesh Pathfinding
 ==========================================
 
-Lightweight 2D polygon navmesh pathfinding: ear-clipping triangulation, A* across triangle
-adjacency, and a robust funnel (string pulling) that produces a smooth path — the kind of
+Lightweight 2D polygon navmesh pathfinding: ear-clipping triangulation, an exact shortest-path search
+across the triangles, and a robust funnel (string pulling) that produces a smooth path — the kind of
 movement you see in 2D point-'n-click adventure games. Rooms can have obstacles cut out of
 them, and paths can be asked to keep their distance from the scenery. Plus the two helpers
 that make a character look right on top of it: which of N directions it is facing, and how
@@ -123,6 +123,7 @@ questions, so there are two answers:
 | Call | Question | Holes |
 | --- | --- | --- |
 | `isWalkable(mesh, p)` | is `p` on the navmesh? | excluded — the desk is not walkable |
+| `isSegmentWalkable(mesh, a, b)` | can it walk straight from `a` to `b`? | block the line; touching an edge is fine |
 | `clampToWalkable(mesh, p, { inset })` | nearest place it *can* stand | pushed out of holes and off walls |
 | `pointInRegion(p, region)` | is `p` inside the outline and outside every hole? | excluded |
 | `pointInPolygon(p, poly)` | is `p` inside this one ring? | not considered — it takes a single ring |
@@ -164,7 +165,7 @@ findPath(mesh, start, end, { clearance: 20 }).path;
 
 Three things happen, and it is worth knowing which:
 
-- A* refuses to cross a shared triangle edge narrower than `2 × clearance`, so a corridor
+- The search refuses to cross a shared triangle edge narrower than `2 × clearance`, so a corridor
   the character cannot fit through fails as `NO_PATH` rather than producing a path that
   clips. This is the check that makes a too-wide request fail cleanly instead of hanging.
 - Each corner the path turns is moved along the interior bisector of that corner, far
@@ -434,7 +435,8 @@ Options
 
 - **`smooth`** — `true` runs one Chaikin iteration; a number runs that many (clamped to
   1..5). `smoothIterations` is the explicit form used when `smooth` is a boolean.
-  Smoothing rounds corners, so a smoothed path may clip the inside of a tight bend.
+  A corner is cut only as far as the floor and `clearance` allow. Without `clearance` the
+  path touches the corners it turns, which leaves no room to round them.
 - **`snapNudge`** — an endpoint lying within this distance of a wall is pulled that far
   inward, along the inward normal of the nearest edge. Hole edges are walls too. Endpoints
   further inside are left exactly where you put them. Set to `0` to disable.
